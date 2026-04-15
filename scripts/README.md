@@ -1,4 +1,6 @@
 # Scripts
 
-This directory will contain Python scripts and shell scripts for the structure validation pipeline.
-- Future scripts for data processing, prediction runs, and automated comparison should be placed here.
+This folder contains the tools used for structure comparison.
+
+- `TMalign`: The main tool for aligning 3D structures.
+- `TMalign.cpp`: The source code for the tool.

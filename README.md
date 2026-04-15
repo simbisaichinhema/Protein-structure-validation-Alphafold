@@ -1,56 +1,48 @@
-# AlphaFold Structure Validation: The p53 Case Study
+# AlphaFold Protein Structure Validation
 
-![Project Cover](./results/figures/p53_alignment_viz.png)
-## 🧬 Overview
-This project is a high-precision bioinformatics study validating **AlphaFold2** predicted structures against experimental **X-ray crystallography** data. Focusing on the human **p53 tumor suppressor** ("The Guardian of the Genome"), we demonstrate that AI-driven structural predictions can achieve sub-angstrom accuracy (RMSD < 1.0 Å) for well-defined functional domains.
+Can an Artificial Intelligence correctly predict the 3D shape of the most important protein in cancer research? This project takes a deep dive into that question by comparing state-of-the-art AI models against real-world experimental data.
 
----
+## The Mission
+Scientists have spent decades trying to "see" the shapes of proteins. Knowing the exact shape of a protein is the key to creating new medicines and understanding diseases. Traditionally, this required millions of dollars and massive X-ray machines. Now, Google's AlphaFold AI claims it can do this using just a computer. This project is a rigorous test to see if those AI models are actually accurate enough to trust.
 
-## 🚀 Key Discovery: 0.93 Å RMSD
-The most significant result of this project is the near-perfect alignment between the AlphaFold prediction and the experimental **1TUP** crystal structure.
+## Our Case Study: The p53 Protein
+We chose to focus on a protein called p53. In biology, it is famous as "The Guardian of the Genome." Its job is to detect damage in our DNA and stop cancer before it starts. 
+- Over 50% of human cancers involve a broken p53 protein.
+- Because it is so flexible and complex, it is a "final boss" for structural biology.
+- If AlphaFold can predict p53 correctly, it can likely predict almost anything.
 
+## The Experiment
+We performed a "side-by-side" comparison:
+1. Experimental Data: We took a verified 3D structure (ID: 1TUP) that was discovered using X-ray crystallography (the gold standard).
+2. AI Data: We used AlphaFold to "guess" the shape of the same protein using only its amino acid sequence.
+3. The Match: We used a high-performance C++ tool called TM-align to rotate and slide the two models on top of each other to see how well they fit.
 
-- **Predicted**: AlphaFold2 (via ColabFold)
-- **Experimental**: X-ray Crystallography (PDB: 1TUP)
-- **Structural Similarity**: **0.93 \u00c5 RMSD** over 195 residues.
-- **Interpretation**: The AI model is virtually indistinguishable from the experimental "truth" in the core DNA-binding domain.
+## The Results: A Near-Perfect Match
+The results were better than we expected. We measured the difference using a score called RMSD (Root Mean Square Deviation). 
+- Our score: 0.93 Angstroms (Å).
+- What it means: In biology, any score under 2.0 is Good, and any score under 1.0 is Excellent. 
+- Conclusion: At 0.93 Å, the AI model is virtually identical to the real-life structure. The "guess" was as good as the experiment.
 
----
+## The Technology: Python meets C++
+To handle this complex project, we used two different languages that work together:
+- Python: We used Python in Jupyter Notebooks to download data, organize sequences, and create the visual graphs you see in the results folder.
+- C++: For the heavy mathematical lifting (aligning thousands of 3D atoms), we used a tool written in C++. This is because C++ is significantly faster for complex geometry calculations.
 
-## 🛠️ Project Pipeline
-The workflow is divided into four structured stages, each documented in a dedicated Jupyter notebook:
+## Step-by-Step Guide
+The project is organized into four logical steps. Each step has its own notebook that explains exactly what is happening:
+1. Retrieval: Sourcing the p53 sequence from international databases.
+2. Prediction: Running the AI and checking its own "confidence" scores.
+3. Comparison: Using the C++ tool to calculate the 0.93 Å match.
+4. Analysis: Interpreting the results and finding the flexible regions that the AI couldn't predict.
 
-1.  **[Sequence Retrieval](file:///home/clawncore/FP/alphafold-structure-validation/notebooks/01_sequence_retrieval.ipynb)**
-    *   Sourcing verified p53 amino acid sequences from UniProt (P04637).
-2.  **[Structure Prediction](file:///home/clawncore/FP/alphafold-structure-validation/notebooks/02_structure_prediction.ipynb)**
-    *   3D modeling using ColabFold and analysis of confidence metrics (pLDDT & PAE).
-3.  **[Structure Comparison](file:///home/clawncore/FP/alphafold-structure-validation/notebooks/03_structure_comparison.ipynb)**
-    *   Superposition and RMSD calculation using **TM-align**.
-4.  **[Final Analysis](file:///home/clawncore/FP/alphafold-structure-validation/notebooks/04_analysis.ipynb)**
-    *   A deep dive into the scientific implications and discovery of intrinsically disordered regions (IDRs).
+## Folder Organization
+- data: The raw ingredients (FASTA sequences and PDB coordinate files).
+- notebooks: The step-by-step tutorial and analysis records.
+- results: The final output (plots, reports, and 3D alignment images).
+- scripts: The technical engine (TM-align C++ source code and binary).
 
----
-
-## 📂 Project Structure
-```text
-alphafold-structure-validation/
-\u251c\u2500\u2500 data/
-\u2502   \u251c\u2500\u2500 sequences/                # Raw FASTA sequences
-\u2502   \u251c\u2500\u2500 experimental_structures/  # PDB files from RCSB (1TUP)
-\u2502   \u2514\u2500\u2500 predicted_structures/     # AlphaFold models (Rank 1)
-\u251c\u2500\u2500 notebooks/               # Step-by-step documentation
-\u251c\u2500\u2500 results/
-\u2502   \u251c\u2500\u2500 figures/                  # Confidence plots & renders
-\u2502   \u2514\u2500\u2500 metrics/                  # Alignment reports & logs
-\u2514\u2500\u2500 scripts/                 # Local TM-align binary & helpers
-```
-
----
-
-## 🔬 Scientific Context
-p53 is arguably the most famous protein in molecular biology. Mutations in this protein are found in over 50% of human cancers. By validating AlphaFold's performance on such a critical molecule, we demonstrate the reliability of AI-modeled structures for drug discovery and functional genomics.
+## How to Get Started
+To explore the project, simply go into the notebooks folder and open 01_sequence_retrieval.ipynb. Each notebook is designed to lead into the next one, so you can follow the entire scientific journey from start to finish.
 
 ---
-
-> [!TIP]
-> **Getting Started**: Open `notebooks/01_sequence_retrieval.ipynb` to begin the walkthrough of the discovery process.
+Created for the Protein Structure Validation Workshop 2026.
