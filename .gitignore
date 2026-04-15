@@ -1,0 +1,5 @@
+__pycache__/
+*.ipynb_checkpoints
+results/*.zip
+results/p53_7c637/
+workshop list 07.04.2026 73 members list.xlsx
